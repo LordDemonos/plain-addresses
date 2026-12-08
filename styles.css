@@ -1,22 +1,59 @@
-/* Plain Links Tools v0.1.23 */
+/*
+Plain Addresses
+Link color and underline live on .cm-url and .cm-underline, so the mark has to
+restyle that parent. Reading view replaces the anchor, so the span only needs
+normal text color.
+*/
 
-/* --- Reading View --- */
-.plain-links-tools-auto-mailto-text {
-  color: var(--text-normal);
-  text-decoration-line: none;
-  cursor: text;
+.markdown-preview-view .plain-addresses-plain {
+	color: var(--text-normal);
+	text-decoration: none;
+	text-decoration-line: none;
+	cursor: text;
+	background-image: none;
+	padding-right: 0;
 }
 
-/* --- Live Preview / Editor --- */
+.markdown-source-view.mod-cm6 .cm-url:has(.plain-addresses-plain),
+.markdown-source-view.mod-cm6 .cm-url:has(.plain-addresses-plain) .cm-underline,
+.markdown-source-view.mod-cm6 .cm-url:has(.plain-addresses-plain):hover,
+.markdown-source-view.mod-cm6 .cm-url:has(.plain-addresses-plain):hover .cm-underline,
+.markdown-source-view.mod-cm6 .cm-url:has(.plain-addresses-plain) .cm-underline:hover,
+.markdown-source-view.mod-cm6 .plain-addresses-plain,
+.markdown-source-view.mod-cm6 .plain-addresses-plain .cm-underline,
+.markdown-source-view.mod-cm6 .plain-addresses-plain:hover,
+.markdown-source-view.mod-cm6 .plain-addresses-plain:hover .cm-underline {
+	color: var(--text-normal) !important;
+	text-decoration: none !important;
+	text-decoration-line: none !important;
+	border-bottom: none !important;
+	box-shadow: none !important;
+	cursor: text !important;
+	filter: none !important;
+	background-image: none !important;
+}
 
-.markdown-source-view.mod-cm6 .cm-line .plain-links-tools-plain-email,
-.markdown-source-view.mod-cm6 .cm-line .plain-links-tools-bare-email {
-  display: inline-block;
-  color: var(--text-normal);
-  text-decoration-line: none;
-  border-bottom: none;
-  box-shadow: none;
-  cursor: text;
-  line-height: inherit;
-  vertical-align: baseline;
+.markdown-source-view.mod-cm6 .cm-url:has(.plain-addresses-plain) .external-link,
+.markdown-source-view.mod-cm6 .cm-url:has(.plain-addresses-plain) svg {
+	display: none !important;
+}
+
+button.plain-addresses-copy {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.1em;
+	height: 1.1em;
+	margin-left: 0.15em;
+	padding: 0;
+	border: none;
+	background: transparent;
+	color: var(--text-muted);
+	cursor: pointer;
+	vertical-align: text-bottom;
+}
+
+button.plain-addresses-copy svg {
+	width: 0.9em;
+	height: 0.9em;
 }

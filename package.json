@@ -1,7 +1,7 @@
 {
-  "name": "plain-links-tools",
-  "version": "0.1.23",
-  "description": "Convert Markdown links in the current note to plain text or URLs.",
+  "name": "plain-addresses",
+  "version": "0.1.0",
+  "description": "Render bare email addresses, and optionally bare web addresses, as plain text.",
   "main": "main.js",
   "scripts": {
     "dev": "node esbuild.config.mjs",
@@ -14,7 +14,7 @@
     "links",
     "markdown"
   ],
-  "author": "Sohei Ide",
+  "author": "Plain Addresses",
   "license": "MIT",
   "devDependencies": {
     "@codemirror/language": "^6.12.4",

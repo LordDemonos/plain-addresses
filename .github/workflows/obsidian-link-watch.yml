@@ -1,0 +1,54 @@
+name: Obsidian link watch
+
+on:
+  schedule:
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Obsidian version to check, such as 1.15.1
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: check
+        continue-on-error: true
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -o pipefail
+          set +e
+          mkdir -p "$RUNNER_TEMP"
+          if [ -n "$VERSION" ]; then
+            node scripts/check-obsidian-links.mjs "$VERSION" | tee "$RUNNER_TEMP/report.txt"
+          else
+            node scripts/check-obsidian-links.mjs | tee "$RUNNER_TEMP/report.txt"
+          fi
+          status=$?
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          exit $status
+
+      - name: Open an issue when a hook moved
+        if: steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPORT: ${{ runner.temp }}/report.txt
+        run: |
+          node --input-type=module -e "import { readFileSync, writeFileSync } from 'node:fs'; const report = readFileSync(process.env.REPORT, 'utf8'); if (!/^fail: /m.test(report)) { console.error('The check failed before it could report a moved hook.'); console.error(report); process.exit(1); } const version = report.match(/^version: (\S+)/m)[1]; const title = 'Obsidian ' + version + ' changed the hyperlink hooks'; const body = ['The public Obsidian ' + version + ' archive no longer matches the hyperlink hooks Plain Addresses uses.', '', 'Release: https://github.com/obsidianmd/obsidian-releases/releases/tag/v' + version, '', 'This archive check does not prove a click still opens a link. Confirm with the manual matrix in docs/how-obsidian-links-work.md, section \"When this breaks\".', '', '\`\`\`', report.trimEnd(), '\`\`\`', ''].join('\n'); writeFileSync(process.env.REPORT + '.title', title); writeFileSync(process.env.REPORT + '.body', body);"
+          title=$(cat "$REPORT.title")
+          existing=$(gh issue list --state open --limit 20 --search "\"${title}\" in:title" --json title --jq ".[] | select(.title == \"${title}\") | .title")
+          if [ -n "$existing" ]; then
+            echo "Issue already open: ${title}"
+            exit 0
+          fi
+          gh label create obsidian-link-watch --color B60205 --description "Obsidian hyperlink hook drift" 2>/dev/null || true
+          gh issue create --title "$title" --label obsidian-link-watch --body-file "$REPORT.body"

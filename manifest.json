@@ -1,10 +1,9 @@
 {
-  "id": "plain-links-tools",
-  "name": "Plain Links Tools",
-  "version": "0.1.23",
-  "minAppVersion": "1.5.0",
-  "description": "Treat bare email addresses and selected links as plain text.",
-  "author": "Sohei Ide",
-  "authorUrl": "https://github.com/soheidon",
-  "isDesktopOnly": false
+	"id": "plain-addresses",
+	"name": "Plain Addresses",
+	"version": "0.1.0",
+	"minAppVersion": "1.5.0",
+	"description": "Render bare email addresses, and optionally bare web addresses, as plain text.",
+	"author": "Plain Addresses",
+	"isDesktopOnly": false
 }

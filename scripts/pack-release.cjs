@@ -5,7 +5,7 @@ const manifest = require("../manifest.json");
 const version = manifest.version;
 
 if (!version) {
-  throw new Error("manifest.json の version が見つかりません。");
+  throw new Error("manifest.json is missing a version.");
 }
 
 const root = path.resolve(__dirname, "..");
