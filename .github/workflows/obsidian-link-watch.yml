@@ -1,3 +1,4 @@
+# Checks the public Obsidian desktop archive for moved hyperlink hooks.
 name: Obsidian link watch
 
 on:
