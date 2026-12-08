@@ -10,7 +10,7 @@ import {
 } from "@codemirror/view";
 import type { Extension } from "@codemirror/state";
 
-import { createCopyButton, isCopyButtonTarget } from "./copy";
+import { createCopyButton, isCopyButtonTarget, isForeignButtonTarget } from "./copy";
 import {
 	addressRangesInLine,
 	mergeRanges,
@@ -145,7 +145,7 @@ function createPlainTextViewPlugin(getSettings: (view: EditorView) => PlainAddre
 
 function createPlainTextClickHandler(getSettings: (view: EditorView) => PlainAddressesSettings) {
 	const suppress = (event: MouseEvent, view: EditorView): boolean => {
-		if (isCopyButtonTarget(event.target) || !isPlainLeftClick(event)) {
+		if (isCopyButtonTarget(event.target) || isForeignButtonTarget(event.target) || !isPlainLeftClick(event)) {
 			return false;
 		}
 

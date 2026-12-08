@@ -2,7 +2,7 @@ import { App, Editor, MarkdownView, Menu, Modal, Notice, Plugin, PluginSettingTa
 import type { MarkdownFileInfo } from "obsidian";
 import type { EditorView } from "@codemirror/view";
 
-import { copyButtonLabel, copyPlainText, copyVisibleText, copyWebLink, copyWebLinks, createCopyButton, isCopyButtonTarget } from "./copy";
+import { copyButtonLabel, copyPlainText, copyVisibleText, copyWebLink, copyWebLinks, createCopyButton, isCopyButtonTarget, isForeignButtonTarget } from "./copy";
 import {
 	addressesInDocument,
 	bareAddressAt,
@@ -164,7 +164,7 @@ export default class PlainAddressesPlugin extends Plugin {
 		// The button is drawn at the end of the address. A coordinate hit test
 		// treats that click as a click on the address and would cancel it
 		// before the button's own listener can copy.
-		if (isCopyButtonTarget(event.target)) {
+		if (isCopyButtonTarget(event.target) || isForeignButtonTarget(event.target)) {
 			return;
 		}
 
@@ -185,6 +185,10 @@ export default class PlainAddressesPlugin extends Plugin {
 
 	private onMiddleClick = (event: MouseEvent): void => {
 		if (event.button !== 1 || event.ctrlKey || event.metaKey) {
+			return;
+		}
+
+		if (isForeignButtonTarget(event.target)) {
 			return;
 		}
 

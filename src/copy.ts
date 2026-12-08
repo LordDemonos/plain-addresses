@@ -11,13 +11,20 @@ export function copyButtonLabel(text: string, asLink = false): string {
 
 const COPIED_TO_CLIPBOARD = "Copied to your clipboard";
 
+function eventElement(target: EventTarget | null): Element | null {
+	if (target instanceof Element) {
+		return target;
+	}
+	return target instanceof Node ? target.parentElement : null;
+}
+
 export function isCopyButtonTarget(target: EventTarget | null): boolean {
-	const element = target instanceof Element
-		? target
-		: target instanceof Node
-			? target.parentElement
-			: null;
-	return element?.closest("button.plain-addresses-copy") != null;
+	return eventElement(target)?.closest("button.plain-addresses-copy") != null;
+}
+
+export function isForeignButtonTarget(target: EventTarget | null): boolean {
+	const button = eventElement(target)?.closest("button");
+	return button != null && !button.classList.contains("plain-addresses-copy");
 }
 
 export function copyPlainText(text: string): Promise<boolean> {
